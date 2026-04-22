@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practice &amp; Teaching Area — Nightly Checklist | Rutgers Golf Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --scarlet: #CC0033;
+  --scarlet-dark: #99001F;
+  --scarlet-mid: #E8003A;
+  --scarlet-tint: #F9EBF0;
+  --scarlet-border: #F0C0CC;
+  --gray-900: #1A1A1A;
+  --gray-700: #3D3D3D;
+  --gray-500: #6B6B6B;
+  --gray-300: #C8C8C8;
+  --gray-100: #F4F4F2;
+  --white: #FFFFFF;
+  --success-bg: #F0F7EA;
+  --success-border: #B8DCA0;
+  --success-text: #3A6B1F;
+  --warn-bg: #FFF8E6;
+  --warn-border: #FFD97A;
+}
+
+html { font-size: 16px; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #EDEBE6;
+  min-height: 100vh;
+  color: var(--gray-700);
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(0,0,0,0.03) 39px, rgba(0,0,0,0.03) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(0,0,0,0.03) 39px, rgba(0,0,0,0.03) 40px);
+}
+
+.page { max-width: 700px; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+
+/* ── Header ── */
+.card-header { background: var(--scarlet); border-radius: 14px 14px 0 0; overflow: hidden; }
+.header-stripe {
+  height: 5px;
+  background: repeating-linear-gradient(90deg, #000 0px, #000 20px, var(--scarlet-dark) 20px, var(--scarlet-dark) 22px);
+  opacity: 0.18;
+}
+.header-inner { padding: 1.5rem 1.75rem 1.75rem; display: flex; align-items: flex-start; gap: 1.1rem; }
+.ru-seal {
+  width: 54px; height: 54px; background: white; border-radius: 50%;
+  flex-shrink: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; margin-top: 2px;
+}
+.ru-seal-r { font-family: 'Source Serif 4', serif; font-size: 22px; font-weight: 600; color: var(--scarlet); line-height: 1; }
+.ru-seal-u { font-size: 7.5px; font-weight: 600; color: var(--scarlet); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 1px; }
+.header-text h1 { font-family: 'Source Serif 4', serif; font-size: 1.3rem; font-weight: 600; color: white; line-height: 1.3; }
+.header-text .subtitle { font-size: 0.78rem; color: rgba(255,255,255,0.72); margin-top: 4px; letter-spacing: 0.3px; }
+
+/* ── Body card ── */
+.card-body {
+  background: var(--white); border: 1px solid #DDD; border-top: none;
+  border-radius: 0 0 14px 14px; padding: 1.75rem;
+}
+
+/* ── Section label ── */
+.slabel {
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 1.1px;
+  text-transform: uppercase; color: var(--gray-500); margin-bottom: 8px; display: block;
+}
+
+/* ── Meta row ── */
+.meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.25rem; }
+@media (max-width: 480px) { .meta-grid { grid-template-columns: 1fr; } }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field input {
+  height: 38px; border: 1px solid var(--gray-300); border-radius: 7px; padding: 0 11px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.875rem; color: var(--gray-900);
+  background: var(--gray-100); transition: border-color 0.15s, background 0.15s;
+  -webkit-appearance: none; appearance: none;
+}
+.field input:focus {
+  outline: none; border-color: var(--scarlet); background: white;
+  box-shadow: 0 0 0 3px rgba(204,0,51,0.1);
+}
+
+/* ── Checklist ── */
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.clear-btn {
+  font-size: 0.72rem; color: var(--gray-500); background: none; border: none;
+  cursor: pointer; padding: 2px 6px; border-radius: 4px; font-family: inherit; transition: color 0.15s, background 0.15s;
+}
+.clear-btn:hover { background: var(--gray-100); color: var(--gray-700); }
+
+.checklist { list-style: none; margin-bottom: 1.25rem; }
+.checklist li { margin-bottom: 3px; position: relative; }
+
+.checklist input[type="checkbox"] {
+  position: absolute; opacity: 0; width: 1px; height: 1px;
+  top: 14px; left: 14px; pointer-events: none;
+}
+.checklist label {
+  display: flex; align-items: flex-start; gap: 11px;
+  padding: 9px 10px; border-radius: 8px; border: 1px solid transparent;
+  cursor: pointer; transition: background 0.12s, border-color 0.12s;
+  -webkit-tap-highlight-color: rgba(204,0,51,0.08);
+  user-select: none; -webkit-user-select: none;
+}
+.checklist label:hover { background: #FEF4F7; border-color: var(--scarlet-border); }
+.cb-box {
+  width: 21px; height: 21px; border-radius: 5px; border: 1.5px solid var(--gray-300);
+  flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s; background: white;
+}
+.cb-box svg { opacity: 0; transition: opacity 0.15s; display: block; }
+.checklist input[type="checkbox"]:checked + label { background: var(--success-bg); border-color: var(--success-border); }
+.checklist input[type="checkbox"]:checked + label .cb-box { background: var(--scarlet); border-color: var(--scarlet); }
+.checklist input[type="checkbox"]:checked + label .cb-box svg { opacity: 1; }
+.checklist input[type="checkbox"]:checked + label .item-label { color: var(--success-text); text-decoration: line-through; text-decoration-color: #A0C080; }
+.checklist input[type="checkbox"]:focus + label .cb-box { box-shadow: 0 0 0 3px rgba(204,0,51,0.22); }
+.item-label { font-size: 0.875rem; line-height: 1.55; color: var(--gray-700); transition: color 0.15s; }
+
+/* ── Progress ── */
+.progress-wrap { margin: 1.25rem 0; padding: 1rem 1.1rem; background: var(--gray-100); border-radius: 9px; border: 1px solid #E6E4DF; }
+.progress-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.progress-meta .plabel { font-size: 0.78rem; color: var(--gray-500); }
+.progress-meta .pcount { font-size: 1.1rem; font-weight: 600; color: var(--gray-900); }
+.progress-meta .pcount span { color: var(--scarlet); }
+.progress-bar { height: 7px; background: #DDD; border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--scarlet), var(--scarlet-mid)); border-radius: 4px; width: 0%; transition: width 0.4s cubic-bezier(0.4,0,0.2,1); }
+
+/* ── Divider ── */
+.divider { height: 1px; background: #EBEBEB; margin: 1.5rem 0; }
+
+/* ── Recipients ── */
+.recipient-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.recipient-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--gray-100); border-radius: 7px; border: 1px solid #E0DED9; }
+.recipient-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--scarlet); flex-shrink: 0; }
+.recipient-name { font-size: 0.8rem; font-weight: 500; color: var(--gray-700); }
+.recipient-email { font-size: 0.78rem; color: var(--gray-500); margin-left: auto; }
+@media (max-width: 480px) { .recipient-email { display: none; } }
+
+/* ── Notes ── */
+.notes-field { margin-bottom: 1.25rem; }
+.notes-field textarea {
+  width: 100%; min-height: 72px; border: 1px solid var(--gray-300); border-radius: 7px;
+  padding: 9px 11px; font-family: 'DM Sans', sans-serif; font-size: 0.875rem;
+  color: var(--gray-900); background: var(--gray-100); resize: vertical; line-height: 1.5;
+  transition: border-color 0.15s, background 0.15s;
+}
+.notes-field textarea:focus { outline: none; border-color: var(--scarlet); background: white; box-shadow: 0 0 0 3px rgba(204,0,51,0.1); }
+
+/* ── Note-only list items (no checkbox) ── */
+.note-item {
+  font-size: 0.82rem; line-height: 1.55; color: var(--gray-500);
+  background: var(--gray-100); border: 1px solid #E6E4DF;
+  border-radius: 8px; padding: 8px 12px; margin-bottom: 3px;
+  font-style: italic;
+}
+/* ── AM/PM shift tags ── */
+.item-tag {
+  display: inline-block; font-size: 0.65rem; font-weight: 600;
+  letter-spacing: 0.6px; text-transform: uppercase;
+  background: var(--scarlet-tint); color: var(--scarlet);
+  border: 1px solid var(--scarlet-border); border-radius: 4px;
+  padding: 1px 5px; margin-left: 5px; vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* ── Hopper photo upload ── */
+.hopper-upload {
+  border: 1.5px dashed var(--gray-300); border-radius: 10px; padding: 1rem;
+  background: var(--gray-100); cursor: pointer; transition: border-color 0.15s, background 0.15s;
+  margin-bottom: 1.25rem;
+}
+.hopper-upload.has-image { border-color: var(--scarlet); background: var(--scarlet-tint); }
+.hopper-upload-inner { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.hopper-icon {
+  width: 40px; height: 40px; border-radius: 50%; background: white;
+  border: 1px solid var(--gray-300); display: flex; align-items: center; justify-content: center; transition: all 0.15s;
+}
+.hopper-upload.has-image .hopper-icon { background: var(--scarlet); border-color: var(--scarlet); }
+.hopper-upload-lbl { font-size: 0.82rem; font-weight: 500; color: var(--gray-700); text-align: center; }
+.hopper-upload-sub { font-size: 0.72rem; color: var(--gray-500); text-align: center; }
+#hopper-file { display: none; }
+#hopper-preview-wrap { display: none; margin-top: 10px; position: relative; }
+#hopper-preview { width: 100%; max-height: 200px; object-fit: cover; border-radius: 7px; border: 1px solid var(--scarlet-border); display: block; }
+.hopper-remove-btn {
+  position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(0,0,0,0.55); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: background 0.15s;
+}
+.hopper-remove-btn:hover { background: rgba(204,0,51,0.85); }
+
+/* ── Screen 2 photo panel ── */
+.photo-panel {
+  background: var(--scarlet-tint); border: 1px solid var(--scarlet-border);
+  border-radius: 10px; padding: 1rem; margin-bottom: 1.25rem;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.photo-panel img { width: 100%; max-height: 200px; object-fit: cover; border-radius: 7px; border: 1px solid var(--scarlet-border); }
+.photo-panel p { font-size: 0.78rem; color: #7A2030; text-align: center; line-height: 1.5; }
+.photo-dl-btn {
+  display: inline-flex; align-items: center; gap: 7px; padding: 9px 20px;
+  background: var(--scarlet); color: white; border-radius: 7px; text-decoration: none;
+  font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 600;
+}
+.photo-dl-btn:hover { background: var(--scarlet-dark); }
+
+/* ── Review button (not a mailto — just advances to screen 2) ── */
+.review-btn {
+  width: 100%; height: 44px; background: var(--scarlet); color: white; border: none;
+  border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
+  cursor: pointer; letter-spacing: 0.2px; display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: background 0.15s;
+}
+.review-btn:hover { background: var(--scarlet-dark); }
+
+/* ── Alert ── */
+.alert { border-radius: 7px; padding: 9px 12px; font-size: 0.82rem; margin-top: 10px; display: none; line-height: 1.5; }
+.alert-warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: #7A5B00; }
+
+/* ══════════════════════════════════════════
+   SCREEN 2 — SUMMARY + EMAIL LINK
+══════════════════════════════════════════ */
+#screen-summary { display: none; }
+
+.summary-intro {
+  text-align: center; padding: 1.25rem 0 1rem;
+}
+.summary-intro .check-circle {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--success-bg); border: 2px solid var(--success-border);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 12px;
+}
+.summary-intro h2 { font-family: 'Source Serif 4', serif; font-size: 1.15rem; font-weight: 600; color: var(--gray-900); margin-bottom: 4px; }
+.summary-intro p { font-size: 0.82rem; color: var(--gray-500); }
+
+/* The big email button — a plain <a> tag the user taps directly */
+.email-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; padding: 15px 20px; margin: 1.25rem 0;
+  background: var(--scarlet); color: white; border-radius: 10px;
+  font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600;
+  text-decoration: none; letter-spacing: 0.2px;
+  border: none; cursor: pointer;
+  -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+  -webkit-appearance: none; appearance: none;
+}
+.email-btn:hover  { background: var(--scarlet-dark); }
+.email-btn:active { opacity: 0.85; }
+
+.email-note {
+  font-size: 0.78rem; color: var(--gray-500); text-align: center;
+  margin-bottom: 1.25rem; line-height: 1.5;
+}
+
+/* Report preview box */
+.report-preview {
+  background: var(--gray-100); border: 1px solid #E0DED9;
+  border-radius: 8px; padding: 1rem;
+  font-family: 'Courier New', monospace; font-size: 0.72rem;
+  line-height: 1.6; color: var(--gray-700);
+  white-space: pre-wrap; word-break: break-word;
+  max-height: 260px; overflow-y: auto;
+  margin-bottom: 1.25rem;
+}
+
+.back-btn {
+  width: 100%; height: 38px; background: none;
+  border: 1px solid var(--gray-300); border-radius: 8px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.875rem;
+  color: var(--gray-500); cursor: pointer; transition: all 0.15s;
+}
+.back-btn:hover { border-color: var(--gray-500); color: var(--gray-700); }
+
+/* ── Footer ── */
+.page-footer { text-align: center; margin-top: 1.5rem; font-size: 0.72rem; color: #999; letter-spacing: 0.3px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- SHARED HEADER -->
+  <div class="card-header">
+    <div class="header-stripe"></div>
+    <div class="header-inner">
+      <div class="ru-seal">
+        <div class="ru-seal-r">R</div>
+        <div class="ru-seal-u">Rutgers</div>
+      </div>
+      <div class="header-text">
+        <h1>Practice &amp; Teaching Area<br>Nightly Checklist</h1>
+        <div class="subtitle">Rutgers University Golf Course &nbsp;&middot;&nbsp; Piscataway, NJ</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SCREEN 1 — CHECKLIST FORM
+  ══════════════════════════════════════ -->
+  <div class="card-body" id="screen-form">
+
+    <!-- Meta -->
+    <div class="meta-grid">
+      <div class="field">
+        <label class="slabel" for="check-date">Date</label>
+        <input type="date" id="check-date">
+      </div>
+      <div class="field">
+        <label class="slabel" for="staff-name">Staff Name</label>
+        <input type="text" id="staff-name" placeholder="Enter your name">
+      </div>
+    </div>
+
+    <!-- Checklist -->
+    <div class="section-header">
+      <span class="slabel" style="margin:0">Checklist Items</span>
+      <button class="clear-btn" id="clear-all-btn" type="button">Clear all</button>
+    </div>
+
+    <ul class="checklist" id="checklist">
+      <li><input type="checkbox" id="c1"><label for="c1"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Bring in any teaching equipment that may have been left out in the teaching area. This includes picking up range balls in trays, buckets, golf bags, golf clubs (put into bags), and teaching equipment.</span></label></li>
+      <li><input type="checkbox" id="c2"><label for="c2"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Sweep the entire floor in the PT building, including underneath the ball tray and cleaner. Pick up with the supplied dust broom and throw into the woods — do NOT throw out on rocks by the pump and garage door.</span></label></li>
+      <li><input type="checkbox" id="c3"><label for="c3"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Empty all garbage cans (inside building, behind stalls, and inside Golf Team area)</span></label></li>
+      <li><input type="checkbox" id="c4"><label for="c4"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Check the condition of the mats/stance panels and rotate them 1/4 turn in the rubber mat if it shows heavy wear</span></label></li>
+      <li><input type="checkbox" id="c5"><label for="c5"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Check the condition of the hitting panels and replace as needed; also seat in mat base.</span></label></li>
+      <li><input type="checkbox" id="c6"><label for="c6"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Straighten and properly set mats into each depression in the rubber base.</span></label></li>
+      <li><input type="checkbox" id="c7"><label for="c7"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Make sure that all the mats have two heights of rubber tees.</span></label></li>
+      <li><input type="checkbox" id="c7b"><label for="c7b"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Bring any full teaching baskets of golf team balls down to the golf team shed. Dump balls into the small TaylorMade golf bag and bring the bucket back to the PT building.</span></label></li>
+      <li><input type="checkbox" id="c8"><label for="c8"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Remove ALL baskets from the tee line at night. Tell customers that you need to take the basket, and either step in to dump balls and remove it or ask them to do it for you. If they have headcovers and personal items in the baskets, ask them to remove them for you.</span></label></li>
+      <li><input type="checkbox" id="c9"><label for="c9"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Pick up extra balls in trays and give to other patrons or put in a basket and dump in the hopper</span></label></li>
+      <li><input type="checkbox" id="c10"><label for="c10"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Put the metal bucket stand and buckets in the garage together — do NOT remove buckets from stand and leave the stand outside overnight</span></label></li>
+      <li><input type="checkbox" id="c11"><label for="c11"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Put back any supplies that were used during the day</span></label></li>
+      <li><input type="checkbox" id="c12"><label for="c12"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Clean the top of the bench and throw away any garbage, bring towels down to the pro shop washing machine, and put all of the tools, tape, and box cutters up on the wire hooks.</span></label></li>
+      <li><input type="checkbox" id="c13"><label for="c13"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Break down any cardboard boxes from the new golf balls and put on the black metal box to the left of the ball machine.</span></label></li>
+      <li><input type="checkbox" id="c14"><label for="c14"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Remove tokens from both ball dispensers and turn off the machine at the toggle switch — tokens are to be delivered to the pro shop front desk</span></label></li>
+      <li><input type="checkbox" id="c15"><label for="c15"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Remove the drain hose from the drain in the floor and hang it on the ball washer</span></label></li>
+      <li><input type="checkbox" id="c16"><label for="c16"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Park the range picker pointing out towards the back of the range, away from the PT building. Throw away any garbage, and bring any broken heads down to the pro shop at the end of the night.</span></label></li>
+      <li><input type="checkbox" id="c17"><label for="c17"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Disconnect the range picker from the cart and back the cart into the building.</span></label></li>
+      <li><input type="checkbox" id="c17b"><label for="c17b"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Make sure that both the cleaning room and the PT building lights are turned off.</span></label></li>
+      <li><input type="checkbox" id="c18"><label for="c18"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Close the garage door and make sure that the entrance door closes and locks.</span></label></li>
+      <li><input type="checkbox" id="c19"><label for="c19"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Lock the bathroom doors.</span></label></li>
+      <li><input type="checkbox" id="c20"><label for="c20"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Pull set of chains across by parking lot.</span></label></li>
+      <li><input type="checkbox" id="c21"><label for="c21"><span class="cb-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-label">Pull the gate across the ball machine and lock top lock.</span></label></li>
+    </ul>
+
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span class="plabel">Completion</span>
+        <span class="pcount"><span id="done-count">0</span> / 23 items</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Recipients -->
+    <div class="recipients">
+      <div class="slabel">Report will be sent to</div>
+      <div class="recipient-list">
+        <div class="recipient-row"><div class="recipient-dot"></div><span class="recipient-name">Lisa Jensen</span><span class="recipient-email">Lisa.Jensen@rutgers.edu</span></div>
+        <div class="recipient-row"><div class="recipient-dot"></div><span class="recipient-name">Anthony Hrabar</span><span class="recipient-email">Anthony.Hrabar@rutgers.edu</span></div>
+        <div class="recipient-row"><div class="recipient-dot"></div><span class="recipient-name">Robert Carita</span><span class="recipient-email">Robert.carita@rutgers.edu</span></div>
+      </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="notes-field" style="margin-top:1.25rem;">
+      <label class="slabel" for="notes">Additional Notes (optional)</label>
+      <textarea id="notes" placeholder="Any issues, observations, or follow-ups to report tonight..."></textarea>
+    </div>
+
+    <!-- Hopper Photo -->
+    <div class="divider" style="margin:0.25rem 0 1.25rem;"></div>
+    <label class="slabel" for="hopper-file">Submit picture of hopper</label>
+    <div class="hopper-upload" id="hopper-drop">
+      <input type="file" id="hopper-file" accept="image/*" capture="environment">
+      <div class="hopper-upload-inner" id="hopper-prompt">
+        <div class="hopper-icon" id="hopper-icon">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <rect x="2" y="5" width="16" height="12" rx="2" stroke="#888" stroke-width="1.4"/>
+            <circle cx="10" cy="11" r="3" stroke="#888" stroke-width="1.4"/>
+            <path d="M7 5L8.5 2.5H11.5L13 5" stroke="#888" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="hopper-upload-lbl">Tap to take a photo or choose from library</div>
+        <div class="hopper-upload-sub">JPG, PNG, HEIC</div>
+      </div>
+      <div id="hopper-preview-wrap">
+        <img id="hopper-preview" src="" alt="Hopper photo">
+        <button class="hopper-remove-btn" id="hopper-remove" type="button" title="Remove photo">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+            <line x1="1" y1="1" x2="9" y2="9" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="9" y1="1" x2="1" y2="9" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Review button — goes to screen 2, no mailto involved -->
+    <button class="review-btn" id="review-btn" type="button">
+      Review &amp; Send Report
+    </button>
+    <div class="alert alert-warn" id="alert-warn"></div>
+
+  </div><!-- /screen-form -->
+
+
+  <!-- ══════════════════════════════════════
+       SCREEN 2 — SUMMARY + DIRECT EMAIL TAP
+  ══════════════════════════════════════ -->
+  <div class="card-body" id="screen-summary">
+
+    <div class="summary-intro">
+      <div class="check-circle">
+        <svg width="22" height="18" viewBox="0 0 22 18" fill="none">
+          <polyline points="2,9 8,15 20,2" stroke="#3A6B1F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2>Report ready to send</h2>
+      <p>Tap the button below to open your email app</p>
+    </div>
+
+    <button id="email-btn" type="button" class="email-btn">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="flex-shrink:0">
+        <rect x="2" y="4" width="16" height="12" rx="2" stroke="white" stroke-width="1.5"/>
+        <polyline points="2,4 10,12 18,4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Open Email App to Send
+    </button>
+
+    <p class="email-note" id="email-note">
+      Your email app will open with the report pre-filled and addressed to Lisa Jensen, Anthony Hrabar, and Robert Carita. Just tap Send.
+    </p>
+
+    <div id="photo-panel" class="photo-panel" style="display:none;">
+      <p>Save this hopper photo and attach it to the email before sending.</p>
+      <img id="summary-photo" src="" alt="Hopper photo">
+      <a id="photo-dl" href="#" download="hopper-photo.jpg" class="photo-dl-btn">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <path d="M8 2v8M5 7l3 3 3-3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 13h10" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        Save Photo to Device
+      </a>
+    </div>
+
+    <div class="slabel">Report Preview</div>
+    <div class="report-preview" id="report-preview"></div>
+
+    <button class="back-btn" id="back-btn" type="button">&#8592; Go back and edit</button>
+
+  </div><!-- /screen-summary -->
+
+  <div class="page-footer">Rutgers University Golf Course &nbsp;&middot;&nbsp; Practice &amp; Teaching Area &nbsp;&middot;&nbsp; Nightly Operations</div>
+
+</div><!-- /page -->
+
+<script>
+(function () {
+  'use strict';
+
+  var TOTAL = 23;
+  var hopperDataUrl  = null;
+  var hopperFileName = 'hopper-photo.jpg';
+
+  /* ── Date default ── */
+  var now = new Date();
+  document.getElementById('check-date').value =
+    now.getFullYear() + '-' +
+    String(now.getMonth() + 1).padStart(2, '0') + '-' +
+    String(now.getDate()).padStart(2, '0');
+
+  /* ── Checklist progress ── */
+  var checkboxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+  checkboxes.forEach(function (cb) { cb.addEventListener('change', updateProgress); });
+  function updateProgress() {
+    var done = 0;
+    checkboxes.forEach(function (cb) { if (cb.checked) done++; });
+    document.getElementById('done-count').textContent = done;
+    document.getElementById('prog-fill').style.width = Math.round((done / TOTAL) * 100) + '%';
+  }
+
+  /* ── Clear all ── */
+  document.getElementById('clear-all-btn').addEventListener('click', function () {
+    checkboxes.forEach(function (cb) { cb.checked = false; });
+    updateProgress();
+  });
+
+  /* ── Hopper photo ── */
+  var hopperDrop    = document.getElementById('hopper-drop');
+  var hopperFile    = document.getElementById('hopper-file');
+  var hopperPrompt  = document.getElementById('hopper-prompt');
+  var hopperPrevWrap = document.getElementById('hopper-preview-wrap');
+  var hopperPreview = document.getElementById('hopper-preview');
+  var hopperRemove  = document.getElementById('hopper-remove');
+  var hopperIcon    = document.getElementById('hopper-icon');
+
+  hopperDrop.addEventListener('click', function (e) {
+    if (hopperRemove.contains(e.target)) return;
+    hopperFile.click();
+  });
+
+  hopperFile.addEventListener('change', function (e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    hopperFileName = file.name;
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      hopperDataUrl = ev.target.result;
+      hopperPreview.src = hopperDataUrl;
+      hopperPrevWrap.style.display = 'block';
+      hopperPrompt.style.display = 'none';
+      hopperDrop.classList.add('has-image');
+      hopperIcon.innerHTML = '<svg width="14" height="12" viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,8.5 11,1.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    };
+    reader.readAsDataURL(file);
+  });
+
+  hopperRemove.addEventListener('click', function (e) {
+    e.stopPropagation();
+    hopperDataUrl = null;
+    hopperFileName = 'hopper-photo.jpg';
+    hopperFile.value = '';
+    hopperPreview.src = '';
+    hopperPrevWrap.style.display = 'none';
+    hopperPrompt.style.display = 'flex';
+    hopperDrop.classList.remove('has-image');
+    hopperIcon.innerHTML = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect x="2" y="5" width="16" height="12" rx="2" stroke="#888" stroke-width="1.4"/><circle cx="10" cy="11" r="3" stroke="#888" stroke-width="1.4"/><path d="M7 5L8.5 2.5H11.5L13 5" stroke="#888" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  });
+
+  /* ── Review button: validate, build report, switch to screen 2 ── */
+  document.getElementById('review-btn').addEventListener('click', function () {
+    var alertWarn = document.getElementById('alert-warn');
+    alertWarn.style.display = 'none';
+
+    var name    = document.getElementById('staff-name').value.trim();
+    var dateVal = document.getElementById('check-date').value;
+    var notes   = document.getElementById('notes').value.trim();
+
+    if (!name) {
+      alertWarn.textContent = 'Please enter your name before continuing.';
+      alertWarn.style.display = 'block';
+      document.getElementById('staff-name').focus();
+      return;
+    }
+
+    /* Build report text */
+    var doneCount = 0;
+    var doneLines = [];
+    var missLines = [];
+    checkboxes.forEach(function (cb) {
+      var lbl  = document.querySelector('label[for="' + cb.id + '"]');
+      var text = lbl ? lbl.querySelector('.item-label').textContent.replace(/\s+/g, ' ').trim() : cb.id;
+      if (cb.checked) { doneCount++; doneLines.push('  [x] ' + text); }
+      else { missLines.push('  [ ] ' + text); }
+    });
+
+    var fmtDate = dateVal
+      ? new Date(dateVal + 'T12:00:00').toLocaleDateString('en-US', {
+          weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })
+      : 'Not specified';
+
+    var pct = Math.round((doneCount / TOTAL) * 100);
+    var sep = '------------------------------------------------';
+    var subject = 'Nightly Checklist - ' + fmtDate;
+
+    var parts = [
+      'RUTGERS UNIVERSITY GOLF COURSE',
+      'Practice & Teaching Area - Nightly Checklist',
+      sep,
+      'Date:         ' + fmtDate,
+      'Submitted by: ' + name,
+      'Completion:   ' + doneCount + '/' + TOTAL + ' (' + pct + '%)',
+      sep
+    ];
+    if (doneLines.length) { parts.push('COMPLETED:'); parts = parts.concat(doneLines); }
+    if (missLines.length) { parts.push(''); parts.push('NOT COMPLETED:'); parts = parts.concat(missLines); }
+    parts.push(sep);
+    if (notes) { parts.push('NOTES: ' + notes); parts.push(sep); }
+    parts.push(doneCount === TOTAL
+      ? 'All ' + TOTAL + ' items completed. - ' + name
+      : (TOTAL - doneCount) + ' item(s) not completed. - ' + name);
+
+    var body = parts.join('\n');
+
+    /* Set the mailto href directly on the <a> before showing it */
+    var toList = 'Lisa.Jensen@rutgers.edu,Anthony.Hrabar@rutgers.edu,Robert.carita@rutgers.edu';
+    var mailto = 'mailto:' + toList
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body='    + encodeURIComponent(body);
+
+    /* Store mailto for the email button to use */
+    window._mailtoHref = mailto;
+    document.getElementById('report-preview').textContent = body;
+
+    /* Show hopper photo panel if a photo was taken */
+    var photoPanel = document.getElementById('photo-panel');
+    if (hopperDataUrl) {
+      document.getElementById('summary-photo').src = hopperDataUrl;
+      var dlLink = document.getElementById('photo-dl');
+      dlLink.href = hopperDataUrl;
+      dlLink.download = hopperFileName;
+      photoPanel.style.display = 'flex';
+      /* Update email note to mention photo */
+      document.getElementById('email-note').textContent =
+        'Your email app will open pre-filled for Lisa Jensen, Anthony Hrabar, and Robert Carita. Save the hopper photo above first, then attach it to the email before tapping Send.';
+    } else {
+      photoPanel.style.display = 'none';
+      document.getElementById('email-note').textContent =
+        'Your email app will open with the report pre-filled and addressed to Lisa Jensen, Anthony Hrabar, and Robert Carita. Just tap Send.';
+    }
+    /* Switch screens */
+    document.getElementById('screen-form').style.display = 'none';
+    document.getElementById('screen-summary').style.display = 'block';
+    window.scrollTo(0, 0);
+  });
+
+  /* ── Back button ── */
+  document.getElementById('back-btn').addEventListener('click', function () {
+    document.getElementById('screen-summary').style.display = 'none';
+    document.getElementById('screen-form').style.display = 'block';
+    window.scrollTo(0, 0);
+  });
+
+  /* ── Email button ──
+     touchend fires the instant the finger lifts — iOS treats this as a
+     committed user gesture and will open the mail app without a context menu.
+     click handles desktop. We prevent the click from also firing on mobile
+     after touchend by calling preventDefault() on touchend. ── */
+  var emailBtn = document.getElementById('email-btn');
+
+  emailBtn.addEventListener('touchend', function (e) {
+    e.preventDefault(); /* stops the subsequent click event on mobile */
+    if (window._mailtoHref) {
+      window.location.href = window._mailtoHref;
+    }
+  }, { passive: false });
+
+  emailBtn.addEventListener('click', function () {
+    if (window._mailtoHref) {
+      window.location.href = window._mailtoHref;
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
